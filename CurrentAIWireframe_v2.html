@@ -1,0 +1,3132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CurrentAI — Wireframe</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f4f4f4;
+    --ink: #1a1a1a;
+    --ink-soft: #777777;
+    --border: #c0c0c0;
+    --border-strong: #1a1a1a;
+    --accent: #555555;
+    --tile-bg: #ffffff;
+    --tile-hover: #f9f9f9;
+    --shadow: 2px 3px 0px #1a1a1a;
+    --shadow-hover: 4px 5px 0px #1a1a1a;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    border-bottom: 1.5px solid var(--border-strong);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .nav-logo .dot {
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .nav-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .nav-link {
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .nav-link:hover { border-color: var(--border); color: var(--ink); }
+
+  .nav-cta {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 16px;
+    background: var(--ink);
+    color: var(--bg);
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .nav-cta:hover { background: var(--accent); border-color: var(--accent); }
+
+  /* ── SUBNAV ── */
+  .subnav {
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    display: none;
+  }
+
+  .subnav.visible { display: block; }
+
+  .subnav-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    gap: 24px;
+  }
+
+  .subnav-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding: 12px 0;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+
+  .subnav-link:hover { color: var(--ink); }
+  .subnav-link.active { color: var(--ink); border-bottom-color: var(--ink); }
+
+  /* ── PAGE SYSTEM ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 40px 32px;
+  }
+
+  .page-header h1 {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .page-header .subtitle {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 4px;
+  }
+
+  .page-header .count-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-top: 8px;
+  }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+    letter-spacing: 0.04em;
+  }
+
+  .breadcrumb-link {
+    cursor: pointer;
+    transition: color 0.15s;
+    text-decoration: none;
+    color: var(--ink-soft);
+  }
+
+  .breadcrumb-link:hover { color: var(--ink); text-decoration: underline; }
+  .breadcrumb-sep { margin: 0 6px; color: var(--border); }
+  .breadcrumb-current { color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 64px 40px 48px;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 strong { font-weight: 600; }
+
+  .hero h1 .underline {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 5px;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    max-width: 520px;
+    margin: 0 auto 40px;
+  }
+
+  /* ── SEARCH ── */
+  .search-wrap {
+    max-width: 600px;
+    margin: 0 auto 64px;
+    padding: 0 40px;
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    border: 2px solid var(--border-strong);
+    border-radius: 6px;
+    background: white;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.15s;
+  }
+
+  .search-bar:focus-within {
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent);
+  }
+
+  .search-cursor {
+    width: 2px; height: 20px;
+    background: var(--ink);
+    margin-left: 18px;
+    animation: blink 1s step-end infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 14px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .search-bar input::placeholder { color: #bbb; }
+
+  .search-btn {
+    padding: 14px 20px;
+    background: var(--ink);
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-size: 16px;
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-btn:hover { background: var(--accent); }
+
+  /* ── GRID ── */
+  .grid-section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* ── TILE ── */
+  .tile {
+    background: var(--tile-bg);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 28px 32px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.15s, transform 0.15s, background 0.15s;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .tile::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.2s ease;
+  }
+
+  .tile:hover {
+    background: var(--tile-hover);
+    box-shadow: var(--shadow-hover);
+    transform: translate(-1px, -1px);
+  }
+
+  .tile:hover::before { transform: scaleY(1); }
+
+  .tile-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .tile h2 {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .tile p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .tile-arrow {
+    position: absolute;
+    bottom: 20px; right: 24px;
+    font-size: 18px;
+    color: var(--border);
+    transition: color 0.15s, transform 0.15s;
+  }
+
+  .tile:hover .tile-arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+
+  .tile.active { border-left: 5px solid var(--accent); }
+
+  .tile .coming-soon {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--border);
+    position: absolute;
+    bottom: 20px; left: 32px;
+  }
+
+  /* ── TAG PILL ── */
+  .tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 3px 8px;
+    line-height: 1;
+  }
+
+  /* ── STATUS / TYPE BADGE ── */
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+    line-height: 1;
+  }
+
+  .badge--active { color: var(--ink); border: 1.5px solid var(--ink); }
+  .badge--beta { color: var(--accent); border: 1.5px solid var(--accent); }
+  .badge--planning, .badge--rfc { color: var(--ink-soft); border: 1px solid var(--border); }
+  .badge--help-wanted { color: var(--ink); border: 1.5px solid var(--ink); background: var(--bg); }
+  .badge--type-project { color: var(--ink); border: 1.5px solid var(--ink); }
+  .badge--type-tool { color: var(--accent); border: 1.5px solid var(--accent); }
+  .badge--type-dataset { color: var(--ink-soft); border: 1.5px solid var(--border); }
+  .badge--type-guide { color: var(--accent); border: 1px solid var(--accent); }
+  .badge--fulltime { color: var(--ink); border: 1.5px solid var(--ink); }
+  .badge--contract { color: var(--accent); border: 1.5px solid var(--accent); }
+  .badge--volunteer { color: var(--ink-soft); border: 1.5px solid var(--ink-soft); }
+  .badge--grant { color: var(--ink); border: 1.5px solid var(--ink); background: var(--bg); }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px 24px;
+  }
+
+  .filter-bar-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .filter-bar__label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-right: 4px;
+  }
+
+  .filter-bar__option {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    background: transparent;
+    transition: all 0.15s;
+  }
+
+  .filter-bar__option:hover { border-color: var(--ink); color: var(--ink); }
+  .filter-bar__option.active { border-color: var(--ink); color: var(--ink); border-width: 1.5px; }
+
+  .filter-bar__sep {
+    width: 1px;
+    height: 20px;
+    background: var(--border);
+    margin: 0 4px;
+  }
+
+  /* ── PROJECT CARD ── */
+  .project-card {
+    background: var(--tile-bg);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 24px 28px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.15s, transform 0.15s, background 0.15s;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.2s ease;
+  }
+
+  .project-card:hover {
+    background: var(--tile-hover);
+    box-shadow: var(--shadow-hover);
+    transform: translate(-1px, -1px);
+  }
+
+  .project-card:hover::before { transform: scaleY(1); }
+
+  .project-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .project-card__title {
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .project-card__desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .project-card__tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .project-card__meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 16px;
+  }
+
+  .project-card__arrow {
+    position: absolute;
+    bottom: 20px; right: 24px;
+    font-size: 18px;
+    color: var(--border);
+    transition: color 0.15s, transform 0.15s;
+  }
+
+  .project-card:hover .project-card__arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+
+  /* ── SEARCH RESULTS LAYOUT ── */
+  .search-layout {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 32px;
+  }
+
+  .search-result {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .search-result:first-child { padding-top: 0; }
+
+  .search-result:hover { }
+
+  .search-result__top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .search-result__title {
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+
+  .search-result:hover .search-result__title { color: var(--accent); }
+
+  .search-result__desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .search-result__tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  /* ── FILTER SIDEBAR ── */
+  .filter-sidebar {
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: var(--tile-bg);
+    padding: 20px;
+    align-self: start;
+    position: sticky;
+    top: 100px;
+  }
+
+  .filter-sidebar__section {
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .filter-sidebar__section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .filter-sidebar__header {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .filter-sidebar__arrow {
+    font-size: 10px;
+    color: var(--ink-soft);
+    transition: transform 0.15s;
+  }
+
+  .filter-sidebar__arrow.collapsed { transform: rotate(-90deg); }
+
+  .filter-sidebar__body { }
+  .filter-sidebar__body.collapsed { display: none; }
+
+  .filter-sidebar__item {
+    font-size: 13px;
+    color: var(--ink);
+    padding: 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+
+  .filter-sidebar__item:hover { color: var(--accent); }
+
+  .filter-sidebar__check {
+    width: 14px; height: 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 2px;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .filter-sidebar__item.checked .filter-sidebar__check {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  /* ── PROJECT DETAIL ── */
+  .detail-layout {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 32px;
+  }
+
+  .detail-title {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .detail-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink);
+    margin-bottom: 32px;
+  }
+
+  .detail-desc p { margin-bottom: 16px; }
+  .detail-desc p:last-child { margin-bottom: 0; }
+
+  .detail-section {
+    margin-bottom: 32px;
+  }
+
+  .detail-section h3 {
+    font-size: 15px;
+    font-weight: 600;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .detail-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .detail-features li {
+    font-size: 14px;
+    line-height: 1.6;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .detail-features li::before {
+    content: '—';
+    color: var(--accent);
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+
+  .detail-stack-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .detail-cta-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .detail-cta-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--tile-bg);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: box-shadow 0.15s, transform 0.15s, background 0.15s;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .detail-cta-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translate(-1px, -1px);
+    background: var(--tile-hover);
+  }
+
+  .detail-cta-card span {
+    font-size: 16px;
+    color: var(--border);
+    transition: color 0.15s, transform 0.15s;
+  }
+
+  .detail-cta-card:hover span {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+
+  /* Tabs */
+  .detail-tabs {
+    display: flex;
+    gap: 20px;
+    border-bottom: 1.5px solid var(--border);
+    margin-bottom: 24px;
+  }
+
+  .detail-tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 0;
+    cursor: pointer;
+    color: var(--ink-soft);
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+  }
+
+  .detail-tab:hover { color: var(--ink); }
+  .detail-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+
+  /* Metadata panel */
+  .metadata-panel {
+    border: 1.5px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--tile-bg);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    align-self: start;
+    position: sticky;
+    top: 100px;
+  }
+
+  .metadata-row {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .metadata-row:first-child { padding-top: 0; }
+  .metadata-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .metadata-row__label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+  }
+
+  .metadata-row__value {
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .metadata-row__value a {
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 0;
+    transition: color 0.15s;
+  }
+
+  .metadata-row__value a:hover { color: var(--accent); }
+
+  .metadata-contributors {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .avatar-circle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    margin-right: -6px;
+  }
+
+  .avatar-more {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-left: 10px;
+  }
+
+  .metadata-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .btn-outline {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 16px;
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+
+  .btn-outline:hover { background: var(--ink); color: var(--bg); }
+
+  .btn-primary {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 16px;
+    background: var(--ink);
+    color: var(--bg);
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+
+  /* ── RESOURCES ── */
+  .resource-section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px 40px;
+  }
+
+  .resource-section__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .resource-section__header h2 {
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .resource-section__count {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+
+  .resource-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .resource-item {
+    background: var(--tile-bg);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 20px 24px;
+    position: relative;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.15s, transform 0.15s, background 0.15s;
+    cursor: default;
+  }
+
+  .resource-item:hover {
+    background: var(--tile-hover);
+    box-shadow: var(--shadow-hover);
+    transform: translate(-1px, -1px);
+  }
+
+  .resource-item__top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .resource-item__title {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .resource-item__desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+
+  .resource-item__tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .resource-item__link {
+    position: absolute;
+    top: 18px; right: 20px;
+    font-size: 16px;
+    color: var(--border);
+    transition: color 0.15s;
+  }
+
+  .resource-item:hover .resource-item__link { color: var(--accent); }
+
+  /* ── COMMUNITY ── */
+  .stats-bar {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px 32px;
+    display: flex;
+    gap: 40px;
+  }
+
+  .stat-item {
+    text-align: left;
+  }
+
+  .stat-item__number {
+    font-family: 'DM Mono', monospace;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .stat-item__label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  .community-tabs {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    gap: 20px;
+    border-bottom: 1.5px solid var(--border);
+    margin-bottom: 24px;
+  }
+
+  .community-tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 0;
+    cursor: pointer;
+    color: var(--ink-soft);
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+  }
+
+  .community-tab:hover { color: var(--ink); }
+  .community-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+
+  .community-tab-content { display: none; }
+  .community-tab-content.active { display: block; }
+
+  .community-layout {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 32px;
+  }
+
+  .job-row {
+    border: 1.5px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--tile-bg);
+    padding: 18px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    transition: box-shadow 0.15s, transform 0.15s, background 0.15s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .job-row:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translate(-1px, -1px);
+    background: var(--tile-hover);
+  }
+
+  .job-row__top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .job-row__title {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .job-row__desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+
+  .job-row__meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .job-row__meta-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .job-row__action {
+    position: absolute;
+    top: 18px; right: 22px;
+  }
+
+  /* Events sidebar */
+  .events-sidebar {
+    align-self: start;
+  }
+
+  .events-sidebar__title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .event-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    transition: border-color 0.15s;
+    cursor: pointer;
+  }
+
+  .event-card:hover { border-color: var(--ink); }
+
+  .event-card__date {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+  }
+
+  .event-card__title {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .event-card__detail {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .event-card__link {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    margin-top: 6px;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+
+  .event-card__link:hover { color: var(--ink); }
+
+  /* Page-header with CTA */
+  .page-header__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  /* ── HERO LINKS ── */
+  .hero-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 5px;
+    cursor: pointer;
+    transition: text-decoration-color 0.15s, color 0.15s;
+  }
+
+  .hero-link:hover {
+    text-decoration-color: var(--ink);
+    color: var(--accent);
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(26, 26, 26, 0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.visible {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--tile-bg);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 6px;
+    box-shadow: 6px 8px 0px var(--ink);
+    width: 420px;
+    max-width: 90vw;
+    padding: 36px 32px;
+    position: relative;
+    animation: modalIn 0.15s ease;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal__close {
+    position: absolute;
+    top: 16px; right: 18px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    transition: color 0.15s;
+    line-height: 1;
+  }
+
+  .modal__close:hover { color: var(--ink); }
+
+  .modal__title {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  .modal__subtitle {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin-bottom: 28px;
+  }
+
+  .modal__divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .modal__divider::before,
+  .modal__divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .modal__divider span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .auth-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--tile-bg);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.15s, transform 0.15s, background 0.15s;
+    margin-bottom: 10px;
+  }
+
+  .auth-btn:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translate(-1px, -1px);
+    background: var(--tile-hover);
+  }
+
+  .auth-btn:last-child { margin-bottom: 0; }
+
+  .auth-btn__icon {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  .auth-btn__icon svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+
+  .modal__email-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal__input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--tile-bg);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .modal__input:focus {
+    border-color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  .modal__input::placeholder { color: #bbb; }
+
+  .modal__submit {
+    width: 100%;
+    padding: 11px 16px;
+    background: var(--ink);
+    color: var(--bg);
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    box-shadow: var(--shadow);
+  }
+
+  .modal__submit:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .modal__footer {
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: center;
+    margin-top: 20px;
+    line-height: 1.5;
+  }
+
+  .modal__footer a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+
+  /* ── BOTTOM SPACER ── */
+  .spacer-bottom { padding-bottom: 40px; }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    border-top: 1.5px solid var(--border);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .site-footer a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .site-footer a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+
+  .footer-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .footer-credit {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+  }
+
+  .footer-credit a { color: var(--ink); font-weight: 500; }
+
+  /* ── FEEDBACK WIDGET ── */
+  .feedback-fab {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 150;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--ink);
+    color: var(--bg);
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    transition: box-shadow 0.15s, transform 0.15s, background 0.15s;
+  }
+
+  .feedback-fab:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translate(-1px, -1px);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .feedback-fab__icon { font-size: 15px; line-height: 1; }
+
+  /* Feedback panel */
+  .feedback-panel {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 160;
+    width: 360px;
+    max-height: 480px;
+    background: var(--tile-bg);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 6px;
+    box-shadow: 6px 8px 0px var(--ink);
+    display: none;
+    flex-direction: column;
+    animation: modalIn 0.15s ease;
+  }
+
+  .feedback-panel.visible { display: flex; }
+
+  .feedback-panel__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .feedback-panel__title {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .feedback-panel__close {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    transition: color 0.15s;
+    line-height: 1;
+  }
+
+  .feedback-panel__close:hover { color: var(--ink); }
+
+  .feedback-panel__tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .feedback-panel__tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    background: none;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+  }
+
+  .feedback-panel__tab:hover { color: var(--ink); }
+  .feedback-panel__tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+
+  .feedback-panel__body {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .feedback-panel__form { display: flex; flex-direction: column; gap: 10px; }
+
+  .feedback-panel__select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--tile-bg);
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23777' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+  }
+
+  .feedback-panel__select:focus { border-color: var(--ink); }
+
+  .feedback-panel__textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--tile-bg);
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.15s;
+    line-height: 1.5;
+  }
+
+  .feedback-panel__textarea:focus { border-color: var(--ink); }
+  .feedback-panel__textarea::placeholder { color: #bbb; }
+
+  .feedback-panel__page-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-soft);
+    letter-spacing: 0.06em;
+  }
+
+  /* Feedback list */
+  .feedback-list { display: flex; flex-direction: column; gap: 0; }
+
+  .feedback-list__empty {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+
+  .feedback-list__item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .feedback-list__item:last-child { border-bottom: none; }
+
+  .feedback-list__item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .feedback-list__item-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--ink-soft);
+  }
+
+  .feedback-list__item-page {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--border);
+    letter-spacing: 0.04em;
+  }
+
+  .feedback-list__item-text {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .feedback-list__item-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--border);
+    margin-top: 4px;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <span class="dot"></span>
+    CurrentAI
+  </div>
+  <div class="nav-actions">
+    <a class="nav-link">Sign in</a>
+    <button class="nav-cta" onclick="openModal()">Get started</button>
+  </div>
+</nav>
+
+<!-- ═══════════════ SUBNAV ═══════════════ -->
+<div class="subnav" id="subnav">
+  <div class="subnav-inner">
+    <a class="subnav-link" data-page="projects" onclick="showPage('projects')">Projects</a>
+    <a class="subnav-link" data-page="resources" onclick="showPage('resources')">Resources</a>
+    <a class="subnav-link" data-page="community" onclick="showPage('community')">Community</a>
+  </div>
+</div>
+
+<!-- ═══════════════ PAGE: HOME ═══════════════ -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <p class="hero-eyebrow">Open Source AI for the Public Good</p>
+    <h1>
+      <strong>Find</strong> <a class="hero-link underline" onclick="showPage('projects')">projects</a>,
+      <a class="hero-link underline" onclick="showPage('resources')">resources</a>,<br>
+      <a class="hero-link underline" onclick="showPage('community')">community</a> &amp; <span class="underline">funding</span>
+    </h1>
+    <p class="hero-sub">
+      For open source AI projects that serve the public good.
+    </p>
+  </div>
+
+  <div class="search-wrap">
+    <form onsubmit="handleSearch(event)">
+      <div class="search-bar">
+        <div class="search-cursor"></div>
+        <input type="text" id="home-search-input" placeholder="Search projects, tools, resources&hellip;">
+        <button type="submit" class="search-btn">&#x2315;</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="grid-section">
+    <div class="grid">
+
+      <a class="tile active" onclick="showPage('projects')">
+        <p class="tile-tag">Browse</p>
+        <h2>All Projects</h2>
+        <p>Explore the full catalogue of open source AI projects serving the public good.</p>
+        <span class="tile-arrow">&nearr;</span>
+      </a>
+
+      <a class="tile" onclick="return false" style="opacity:0.7;">
+        <p class="tile-tag">Yours</p>
+        <h2>My Projects</h2>
+        <p>View and manage the projects you've submitted, bookmarked, or contributed to.</p>
+        <span class="coming-soon">Coming soon</span>
+      </a>
+
+      <a class="tile" onclick="showPage('resources')">
+        <p class="tile-tag">Tools &amp; Datasets</p>
+        <h2>Resources</h2>
+        <p>Curated tools, datasets, and guides to accelerate your open source AI work.</p>
+        <span class="tile-arrow">&nearr;</span>
+      </a>
+
+      <a class="tile" onclick="return false" style="opacity:0.7;">
+        <p class="tile-tag">What's coming</p>
+        <h2>Roadmap</h2>
+        <p>See what features and initiatives are planned, in progress, or recently shipped.</p>
+        <span class="coming-soon">Coming soon</span>
+      </a>
+
+      <a class="tile" onclick="return false" style="opacity:0.7;">
+        <p class="tile-tag">Landscape</p>
+        <h2>AI Stack Map</h2>
+        <p>A visual map of the open source AI ecosystem &mdash; identify gaps and opportunities.</p>
+        <span class="coming-soon">Coming soon</span>
+      </a>
+
+      <a class="tile" onclick="showPage('community')">
+        <p class="tile-tag">Get help &middot; Find collaborators &middot; Discuss</p>
+        <h2>Community</h2>
+        <p>Ask questions, find collaborators, and connect with others building for the public good.</p>
+        <span class="tile-arrow">&nearr;</span>
+      </a>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════ PAGE: SEARCH RESULTS ═══════════════ -->
+<div class="page" id="page-search">
+
+  <div class="page-header">
+    <div class="breadcrumb">
+      <span class="breadcrumb-link" onclick="showPage('home')">Home</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current">Search Results</span>
+    </div>
+    <h1>Results for &ldquo;<span id="search-query-display">cultural preservation</span>&rdquo;</h1>
+    <p class="count-badge">10 results</p>
+  </div>
+
+  <div class="search-layout">
+
+    <!-- Results list -->
+    <div class="search-results-list">
+
+      <div class="search-result" onclick="showProjectDetail('swahili-voice')">
+        <div class="search-result__top">
+          <span class="badge badge--type-project">Project</span>
+          <span class="search-result__title">Swahili Voice Archive</span>
+        </div>
+        <p class="search-result__desc">Recording oral traditions in Tanzania. Building a comprehensive voice dataset for Swahili language preservation.</p>
+        <div class="search-result__tags">
+          <span class="tag">Cultural Preservation</span>
+          <span class="tag">Speech</span>
+          <span class="tag">Tanzania</span>
+        </div>
+      </div>
+
+      <div class="search-result" onclick="showPage('resources')">
+        <div class="search-result__top">
+          <span class="badge badge--type-tool">Tool</span>
+          <span class="search-result__title">Mozilla Common Voice</span>
+        </div>
+        <p class="search-result__desc">Open-source platform for collecting and validating voice data. Supports 100+ languages.</p>
+        <div class="search-result__tags">
+          <span class="tag">Platform</span>
+          <span class="tag">100+ Languages</span>
+        </div>
+      </div>
+
+      <div class="search-result" onclick="showProjectDetail('quechua-docs')">
+        <div class="search-result__top">
+          <span class="badge badge--type-project">Project</span>
+          <span class="search-result__title">Quechua Documentation</span>
+        </div>
+        <p class="search-result__desc">Preserving indigenous knowledge in Peru through AI-assisted language documentation and transcription.</p>
+        <div class="search-result__tags">
+          <span class="tag">Cultural Preservation</span>
+          <span class="tag">Language</span>
+          <span class="tag">Peru</span>
+        </div>
+      </div>
+
+      <div class="search-result" onclick="showPage('resources')">
+        <div class="search-result__top">
+          <span class="badge badge--type-tool">Tool</span>
+          <span class="search-result__title">LabelStudio</span>
+        </div>
+        <p class="search-result__desc">Open source data labeling tool for audio, text, images, video. Multi-format annotation support.</p>
+        <div class="search-result__tags">
+          <span class="tag">Labeling</span>
+          <span class="tag">Open Source</span>
+        </div>
+      </div>
+
+      <div class="search-result" onclick="showProjectDetail('celtic-manuscript')">
+        <div class="search-result__top">
+          <span class="badge badge--type-project">Project</span>
+          <span class="search-result__title">Celtic Manuscript Digital</span>
+        </div>
+        <p class="search-result__desc">Digitizing ancient texts in Ireland using OCR and NLP techniques for historical preservation.</p>
+        <div class="search-result__tags">
+          <span class="tag">Cultural Preservation</span>
+          <span class="tag">OCR</span>
+          <span class="tag">Ireland</span>
+        </div>
+      </div>
+
+      <div class="search-result" onclick="showPage('resources')">
+        <div class="search-result__top">
+          <span class="badge badge--type-dataset">Dataset</span>
+          <span class="search-result__title">Endangered Language Speech Corpus</span>
+        </div>
+        <p class="search-result__desc">Audio recordings and transcriptions for low-resource languages. Community-contributed and validated.</p>
+        <div class="search-result__tags">
+          <span class="tag">Language</span>
+          <span class="tag">Speech</span>
+          <span class="tag">Audio</span>
+        </div>
+      </div>
+
+      <div class="search-result" onclick="showPage('resources')">
+        <div class="search-result__top">
+          <span class="badge badge--type-tool">Tool</span>
+          <span class="search-result__title">Archival Toolkit</span>
+        </div>
+        <p class="search-result__desc">Documentation framework for cultural heritage. Includes metadata templates and consent forms.</p>
+        <div class="search-result__tags">
+          <span class="tag">Documentation</span>
+          <span class="tag">Cultural Heritage</span>
+        </div>
+      </div>
+
+      <div class="search-result" onclick="showPage('resources')">
+        <div class="search-result__top">
+          <span class="badge badge--type-guide">Guide</span>
+          <span class="search-result__title">Community Consent Protocols</span>
+        </div>
+        <p class="search-result__desc">Managing community-level consent for data collection. Covers collective decision-making and withdrawal rights.</p>
+        <div class="search-result__tags">
+          <span class="tag">Ethics</span>
+          <span class="tag">Governance</span>
+        </div>
+      </div>
+
+      <div class="search-result" onclick="showPage('resources')">
+        <div class="search-result__top">
+          <span class="badge badge--type-tool">Tool</span>
+          <span class="search-result__title">Otter.ai Voice SDK</span>
+        </div>
+        <p class="search-result__desc">Mobile SDK for recording and transcribing conversations, works offline with sync capabilities.</p>
+        <div class="search-result__tags">
+          <span class="tag">SDK</span>
+          <span class="tag">MIT License</span>
+        </div>
+      </div>
+
+      <div class="search-result" onclick="showProjectDetail('recording-app')">
+        <div class="search-result__top">
+          <span class="badge badge--type-project">Project</span>
+          <span class="search-result__title">Low-bandwidth Recording App (#I27)</span>
+        </div>
+        <p class="search-result__desc">Offline-first mobile recording app for areas with limited connectivity. OPUS compression, low-end Android support.</p>
+        <div class="search-result__tags">
+          <span class="tag">Mobile</span>
+          <span class="tag">Android</span>
+          <span class="tag">Help Wanted</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Filter sidebar -->
+    <div class="filter-sidebar">
+
+      <div class="filter-sidebar__section">
+        <div class="filter-sidebar__header" onclick="toggleFilter(this)">
+          Themes <span class="filter-sidebar__arrow">&#9660;</span>
+        </div>
+        <div class="filter-sidebar__body">
+          <div class="filter-sidebar__item checked" onclick="this.classList.toggle('checked')"><div class="filter-sidebar__check"></div> Cultural Preservation</div>
+          <div class="filter-sidebar__item" onclick="this.classList.toggle('checked')"><div class="filter-sidebar__check"></div> Healthcare</div>
+          <div class="filter-sidebar__item" onclick="this.classList.toggle('checked')"><div class="filter-sidebar__check"></div> Climate</div>
+          <div class="filter-sidebar__item" onclick="this.classList.toggle('checked')"><div class="filter-sidebar__check"></div> Education</div>
+          <div class="filter-sidebar__item" onclick="this.classList.toggle('checked')"><div class="filter-sidebar__check"></div> Civic</div>
+        </div>
+      </div>
+
+      <div class="filter-sidebar__section">
+        <div class="filter-sidebar__header" onclick="toggleFilter(this)">
+          Type <span class="filter-sidebar__arrow">&#9660;</span>
+        </div>
+        <div class="filter-sidebar__body">
+          <div class="filter-sidebar__item checked" onclick="this.classList.toggle('checked')"><div class="filter-sidebar__check"></div> Projects</div>
+          <div class="filter-sidebar__item checked" onclick="this.classList.toggle('checked')"><div class="filter-sidebar__check"></div> Tools</div>
+          <div class="filter-sidebar__item checked" onclick="this.classList.toggle('checked')"><div class="filter-sidebar__check"></div> Datasets</div>
+          <div class="filter-sidebar__item checked" onclick="this.classList.toggle('checked')"><div class="filter-sidebar__check"></div> Guides</div>
+        </div>
+      </div>
+
+      <div class="filter-sidebar__section">
+        <div class="filter-sidebar__header" onclick="toggleFilter(this)">
+          Stage <span class="filter-sidebar__arrow">&#9660;</span>
+        </div>
+        <div class="filter-sidebar__body">
+          <div class="filter-sidebar__item" onclick="this.classList.toggle('checked')"><div class="filter-sidebar__check"></div> Data Collection</div>
+          <div class="filter-sidebar__item" onclick="this.classList.toggle('checked')"><div class="filter-sidebar__check"></div> Digitization</div>
+          <div class="filter-sidebar__item" onclick="this.classList.toggle('checked')"><div class="filter-sidebar__check"></div> Training</div>
+          <div class="filter-sidebar__item" onclick="this.classList.toggle('checked')"><div class="filter-sidebar__check"></div> Deployment</div>
+        </div>
+      </div>
+
+      <div class="filter-sidebar__section">
+        <div class="filter-sidebar__header" onclick="toggleFilter(this)">
+          License <span class="filter-sidebar__arrow">&#9660;</span>
+        </div>
+        <div class="filter-sidebar__body">
+          <div class="filter-sidebar__item" onclick="this.classList.toggle('checked')"><div class="filter-sidebar__check"></div> Apache 2.0</div>
+          <div class="filter-sidebar__item" onclick="this.classList.toggle('checked')"><div class="filter-sidebar__check"></div> MIT</div>
+          <div class="filter-sidebar__item" onclick="this.classList.toggle('checked')"><div class="filter-sidebar__check"></div> GPL</div>
+          <div class="filter-sidebar__item" onclick="this.classList.toggle('checked')"><div class="filter-sidebar__check"></div> CC-BY</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ═══════════════ PAGE: ALL PROJECTS ═══════════════ -->
+<div class="page" id="page-projects">
+
+  <div class="page-header">
+    <h1>All Projects</h1>
+    <p class="subtitle">Explore the full catalogue of open source AI projects serving the public good.</p>
+    <p class="count-badge">900+ Open Source Projects &middot; 50 Active Issues &middot; 200+ Global Contributors</p>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-bar-inner">
+      <span class="filter-bar__label">Sort</span>
+      <button class="filter-bar__option active" onclick="toggleSortFilter(this)">Recent</button>
+      <button class="filter-bar__option" onclick="toggleSortFilter(this)">Popular</button>
+      <button class="filter-bar__option" onclick="toggleSortFilter(this)">Contributors</button>
+      <div class="filter-bar__sep"></div>
+      <span class="filter-bar__label">Theme</span>
+      <button class="filter-bar__option" onclick="this.classList.toggle('active')">Cultural Preservation</button>
+      <button class="filter-bar__option" onclick="this.classList.toggle('active')">Healthcare</button>
+      <button class="filter-bar__option" onclick="this.classList.toggle('active')">Climate</button>
+      <button class="filter-bar__option" onclick="this.classList.toggle('active')">Education</button>
+      <button class="filter-bar__option" onclick="this.classList.toggle('active')">Civic</button>
+    </div>
+  </div>
+
+  <div class="grid-section">
+    <div class="grid">
+
+      <div class="project-card" onclick="showProjectDetail('swahili-voice')">
+        <div class="project-card__top">
+          <span class="badge badge--active">Active</span>
+        </div>
+        <h3 class="project-card__title">Swahili Voice Archive</h3>
+        <p class="project-card__desc">Recording oral traditions in Tanzania. Building a comprehensive voice dataset for Swahili language preservation and AI training.</p>
+        <div class="project-card__tags">
+          <span class="tag">Cultural Preservation</span>
+          <span class="tag">Speech</span>
+        </div>
+        <div class="project-card__meta">
+          <span>12 contributors</span>
+          <span>Kenya</span>
+        </div>
+        <span class="project-card__arrow">&nearr;</span>
+      </div>
+
+      <div class="project-card" onclick="showProjectDetail('quechua-docs')">
+        <div class="project-card__top">
+          <span class="badge badge--active">Active</span>
+        </div>
+        <h3 class="project-card__title">Quechua Documentation</h3>
+        <p class="project-card__desc">Preserving indigenous knowledge in Peru through AI-assisted language documentation, transcription, and community-validated datasets.</p>
+        <div class="project-card__tags">
+          <span class="tag">Cultural Preservation</span>
+          <span class="tag">Language</span>
+        </div>
+        <div class="project-card__meta">
+          <span>8 contributors</span>
+          <span>Peru</span>
+        </div>
+        <span class="project-card__arrow">&nearr;</span>
+      </div>
+
+      <div class="project-card" onclick="showProjectDetail('celtic-manuscript')">
+        <div class="project-card__top">
+          <span class="badge badge--active">Active</span>
+        </div>
+        <h3 class="project-card__title">Celtic Manuscript Digital</h3>
+        <p class="project-card__desc">Digitizing ancient texts in Ireland using OCR and NLP techniques for historical and linguistic preservation.</p>
+        <div class="project-card__tags">
+          <span class="tag">Cultural Preservation</span>
+          <span class="tag">OCR</span>
+        </div>
+        <div class="project-card__meta">
+          <span>6 contributors</span>
+          <span>Ireland</span>
+        </div>
+        <span class="project-card__arrow">&nearr;</span>
+      </div>
+
+      <div class="project-card" onclick="showProjectDetail('recording-app')">
+        <div class="project-card__top">
+          <span class="badge badge--help-wanted">Help Wanted</span>
+        </div>
+        <h3 class="project-card__title">Low-bandwidth Recording App</h3>
+        <p class="project-card__desc">Need mobile app for areas with limited connectivity. Must support offline recording, auto-sync, OPUS compression, and low-end Android.</p>
+        <div class="project-card__tags">
+          <span class="tag">Mobile</span>
+          <span class="tag">Android</span>
+          <span class="tag">#I27</span>
+        </div>
+        <div class="project-card__meta">
+          <span>Priority: High</span>
+        </div>
+        <span class="project-card__arrow">&nearr;</span>
+      </div>
+
+      <div class="project-card" onclick="showProjectDetail('consent-platform')">
+        <div class="project-card__top">
+          <span class="badge badge--help-wanted">Help Wanted</span>
+        </div>
+        <h3 class="project-card__title">Community Consent Platform</h3>
+        <p class="project-card__desc">Tools for managing community-level consent (not just individual). Should support collective decision-making, withdrawal rights, and transparent data usage tracking.</p>
+        <div class="project-card__tags">
+          <span class="tag">Governance</span>
+          <span class="tag">#I56</span>
+        </div>
+        <div class="project-card__meta">
+          <span>Priority: Critical</span>
+        </div>
+        <span class="project-card__arrow">&nearr;</span>
+      </div>
+
+      <div class="project-card" onclick="showProjectDetail('metadata-standard')">
+        <div class="project-card__top">
+          <span class="badge badge--rfc">RFC</span>
+        </div>
+        <h3 class="project-card__title">Oral History Metadata Standard</h3>
+        <p class="project-card__desc">Need community-agreed standard for capturing speaker demographics, cultural context, recording conditions, consent status, and usage rights.</p>
+        <div class="project-card__tags">
+          <span class="tag">Standards</span>
+          <span class="tag">Metadata</span>
+          <span class="tag">#I34</span>
+        </div>
+        <div class="project-card__meta">
+          <span>3 contributors</span>
+          <span>12 comments</span>
+        </div>
+        <span class="project-card__arrow">&nearr;</span>
+      </div>
+
+      <div class="project-card" onclick="showProjectDetail('project-arise')">
+        <div class="project-card__top">
+          <span class="badge badge--active">Active</span>
+        </div>
+        <h3 class="project-card__title">Project Arise &mdash; Cultural AI</h3>
+        <p class="project-card__desc">Multilingual NLP models for low-resource languages. Experience with low-resource languages preferred. Remote-friendly.</p>
+        <div class="project-card__tags">
+          <span class="tag">Cultural AI</span>
+          <span class="tag">NLP</span>
+        </div>
+        <div class="project-card__meta">
+          <span>15 contributors</span>
+          <span>Remote (Global)</span>
+        </div>
+        <span class="project-card__arrow">&nearr;</span>
+      </div>
+
+      <div class="project-card" onclick="showProjectDetail('waterguard')">
+        <div class="project-card__top">
+          <span class="badge badge--beta">Beta</span>
+        </div>
+        <h3 class="project-card__title">WaterGuard AI</h3>
+        <p class="project-card__desc">Sensor data analysis and prediction models for water quality monitoring in rural communities.</p>
+        <div class="project-card__tags">
+          <span class="tag">Climate</span>
+          <span class="tag">IoT</span>
+        </div>
+        <div class="project-card__meta">
+          <span>22 contributors</span>
+          <span>Updated Jan 2026</span>
+        </div>
+        <span class="project-card__arrow">&nearr;</span>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════ PAGE: PROJECT DETAIL ═══════════════ -->
+<div class="page" id="page-project-detail">
+
+  <div class="page-header">
+    <div class="breadcrumb">
+      <span class="breadcrumb-link" onclick="showPage('home')">Home</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-link" onclick="showPage('projects')">All Projects</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current" id="detail-breadcrumb">Swahili Voice Archive</span>
+    </div>
+  </div>
+
+  <div class="detail-layout">
+
+    <!-- Main content -->
+    <div class="detail-main">
+
+      <div class="detail-title">
+        <span id="detail-title">Swahili Voice Archive</span>
+        <span class="badge badge--active" id="detail-status">Active</span>
+      </div>
+
+      <div class="detail-tabs">
+        <span class="detail-tab active" onclick="switchDetailTab(this)">Overview</span>
+        <span class="detail-tab" onclick="switchDetailTab(this)">Data &amp; Models</span>
+        <span class="detail-tab" onclick="switchDetailTab(this)">Contributors</span>
+        <span class="detail-tab" onclick="switchDetailTab(this)">Activity</span>
+      </div>
+
+      <div class="detail-desc" id="detail-description">
+        <p>The Swahili Voice Archive is an open-source project dedicated to recording and preserving oral traditions across Tanzania. The project gathers high-quality voice recordings from native speakers, elders, and community storytellers to build a comprehensive Swahili language dataset.</p>
+        <p>Most of the world's ancestral and community knowledge exists in non-digitized forms &mdash; oral traditions, manuscripts, local media &mdash; and is excluded from AI training. This project ensures Swahili cultural heritage is preserved digitally and made available for language technology development.</p>
+        <p>The archive currently contains over 2,000 hours of validated recordings across 15 Swahili dialects, contributed by communities across coastal and inland Tanzania. All recordings include community-approved metadata and consent documentation.</p>
+      </div>
+
+      <div class="detail-section">
+        <h3>Key Features</h3>
+        <ul class="detail-features" id="detail-features">
+          <li>High-quality voice recording with offline-capable mobile app</li>
+          <li>Community-driven validation and quality assurance pipeline</li>
+          <li>Multi-dialect support covering 15 Swahili regional variants</li>
+          <li>FHIR-compliant metadata with cultural context fields</li>
+          <li>Built-in community consent management and withdrawal tracking</li>
+        </ul>
+      </div>
+
+      <div class="detail-section">
+        <h3>Tech Stack</h3>
+        <div class="detail-stack-tags" id="detail-tech-stack">
+          <span class="tag">Python</span>
+          <span class="tag">PyTorch</span>
+          <span class="tag">React Native</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Docker</span>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h3>Get Involved</h3>
+        <div class="detail-cta-cards">
+          <a class="detail-cta-card">Contribute on GitHub <span>&nearr;</span></a>
+          <a class="detail-cta-card" onclick="showPage('community')">Join the Discussion <span>&nearr;</span></a>
+          <a class="detail-cta-card">Read the Documentation <span>&nearr;</span></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sidebar -->
+    <div class="metadata-panel">
+
+      <div class="metadata-row">
+        <div class="metadata-row__label">License</div>
+        <div class="metadata-row__value" id="detail-license">Apache 2.0</div>
+      </div>
+
+      <div class="metadata-row">
+        <div class="metadata-row__label">Theme</div>
+        <div class="metadata-row__value" id="detail-category">Cultural Preservation</div>
+      </div>
+
+      <div class="metadata-row">
+        <div class="metadata-row__label">Pipeline Stage</div>
+        <div class="metadata-row__value" id="detail-stage">Data Collection</div>
+      </div>
+
+      <div class="metadata-row">
+        <div class="metadata-row__label">Last Updated</div>
+        <div class="metadata-row__value" id="detail-updated">Feb 2026</div>
+      </div>
+
+      <div class="metadata-row">
+        <div class="metadata-row__label">Contributors</div>
+        <div class="metadata-contributors" id="detail-contributors-display">
+          <div class="avatar-circle">AK</div>
+          <div class="avatar-circle">JM</div>
+          <div class="avatar-circle">SN</div>
+          <div class="avatar-circle">RW</div>
+          <div class="avatar-circle">DL</div>
+          <span class="avatar-more" id="detail-contributor-count">+7 more</span>
+        </div>
+      </div>
+
+      <div class="metadata-row">
+        <div class="metadata-row__label">Links</div>
+        <div class="metadata-row__value">
+          <a href="#">GitHub &nearr;</a>
+          <a href="#">Website &nearr;</a>
+          <a href="#">Documentation &nearr;</a>
+        </div>
+      </div>
+
+      <div class="metadata-actions">
+        <button class="btn-outline" onclick="this.textContent = this.textContent.includes('★') ? '☆ Star' : '★ Starred'">&#9734; Star</button>
+        <button class="btn-outline" onclick="this.textContent = this.textContent.includes('✓') ? '☐ Bookmark' : '✓ Bookmarked'">&#9744; Bookmark</button>
+        <button class="btn-primary">Contribute</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ═══════════════ PAGE: RESOURCES ═══════════════ -->
+<div class="page" id="page-resources">
+
+  <div class="page-header">
+    <h1>Resources</h1>
+    <p class="subtitle">Curated tools, datasets, and guides to accelerate your open source AI work.</p>
+  </div>
+
+  <!-- Tools -->
+  <div class="resource-section">
+    <div class="resource-section__header">
+      <h2>Tools</h2>
+      <span class="resource-section__count">4 tools</span>
+    </div>
+    <div class="resource-grid">
+
+      <div class="resource-item">
+        <span class="resource-item__link">&nearr;</span>
+        <div class="resource-item__top">
+          <span class="badge badge--type-tool">Platform</span>
+        </div>
+        <h3 class="resource-item__title">Mozilla Common Voice</h3>
+        <p class="resource-item__desc">Open-source platform for collecting and validating voice data. Supports 100+ languages.</p>
+        <div class="resource-item__tags">
+          <span class="tag">100+ Languages</span>
+          <span class="tag">commonvoice.mozilla.org</span>
+        </div>
+      </div>
+
+      <div class="resource-item">
+        <span class="resource-item__link">&nearr;</span>
+        <div class="resource-item__top">
+          <span class="badge badge--type-tool">Tool</span>
+        </div>
+        <h3 class="resource-item__title">LabelStudio</h3>
+        <p class="resource-item__desc">Open source data labeling tool for audio, text, images, video. Multi-format annotation support.</p>
+        <div class="resource-item__tags">
+          <span class="tag">Open Source</span>
+          <span class="tag">GitHub</span>
+        </div>
+      </div>
+
+      <div class="resource-item">
+        <span class="resource-item__link">&nearr;</span>
+        <div class="resource-item__top">
+          <span class="badge badge--type-tool">SDK</span>
+        </div>
+        <h3 class="resource-item__title">Otter.ai Voice SDK</h3>
+        <p class="resource-item__desc">Mobile SDK for recording and transcribing conversations, works offline with sync capabilities.</p>
+        <div class="resource-item__tags">
+          <span class="tag">MIT License</span>
+          <span class="tag">Offline</span>
+        </div>
+      </div>
+
+      <div class="resource-item">
+        <span class="resource-item__link">&nearr;</span>
+        <div class="resource-item__top">
+          <span class="badge badge--type-tool">Documentation</span>
+        </div>
+        <h3 class="resource-item__title">Archival Toolkit</h3>
+        <p class="resource-item__desc">Documentation framework for cultural heritage. Includes metadata templates and consent forms.</p>
+        <div class="resource-item__tags">
+          <span class="tag">Cultural Heritage</span>
+          <span class="tag">Project Wiki</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Datasets -->
+  <div class="resource-section">
+    <div class="resource-section__header">
+      <h2>Datasets</h2>
+      <span class="resource-section__count">4 datasets</span>
+    </div>
+    <div class="resource-grid">
+
+      <div class="resource-item">
+        <span class="resource-item__link">&nearr;</span>
+        <div class="resource-item__top">
+          <span class="badge badge--type-dataset">Dataset</span>
+        </div>
+        <h3 class="resource-item__title">Cultural Preservation Datasets</h3>
+        <p class="resource-item__desc">15 cultural datasets available for training and evaluation across language, visual, and audio modalities.</p>
+        <div class="resource-item__tags">
+          <span class="tag">Cultural</span>
+          <span class="tag">Multi-modal</span>
+        </div>
+      </div>
+
+      <div class="resource-item">
+        <span class="resource-item__link">&nearr;</span>
+        <div class="resource-item__top">
+          <span class="badge badge--type-dataset">Dataset</span>
+        </div>
+        <h3 class="resource-item__title">Endangered Language Speech Corpus</h3>
+        <p class="resource-item__desc">Audio recordings and transcriptions for low-resource languages. Community-contributed and validated.</p>
+        <div class="resource-item__tags">
+          <span class="tag">Language</span>
+          <span class="tag">Speech</span>
+          <span class="tag">Audio</span>
+        </div>
+      </div>
+
+      <div class="resource-item">
+        <span class="resource-item__link">&nearr;</span>
+        <div class="resource-item__top">
+          <span class="badge badge--type-dataset">Dataset</span>
+        </div>
+        <h3 class="resource-item__title">Public Budget Documents Corpus</h3>
+        <p class="resource-item__desc">Parsed and structured government budget documents from 30 countries for transparency research.</p>
+        <div class="resource-item__tags">
+          <span class="tag">Civic</span>
+          <span class="tag">Government</span>
+          <span class="tag">NLP</span>
+        </div>
+      </div>
+
+      <div class="resource-item">
+        <span class="resource-item__link">&nearr;</span>
+        <div class="resource-item__top">
+          <span class="badge badge--type-dataset">Dataset</span>
+        </div>
+        <h3 class="resource-item__title">Urban Air Quality Index</h3>
+        <p class="resource-item__desc">Real-time and historical air quality measurements from 200+ cities worldwide with sensor metadata.</p>
+        <div class="resource-item__tags">
+          <span class="tag">Climate</span>
+          <span class="tag">Environmental</span>
+          <span class="tag">Sensor</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Guides -->
+  <div class="resource-section spacer-bottom">
+    <div class="resource-section__header">
+      <h2>Guides</h2>
+      <span class="resource-section__count">3 guides</span>
+    </div>
+    <div class="resource-grid">
+
+      <div class="resource-item">
+        <span class="resource-item__link">&nearr;</span>
+        <div class="resource-item__top">
+          <span class="badge badge--type-guide">Guide</span>
+        </div>
+        <h3 class="resource-item__title">Data Governance Framework</h3>
+        <p class="resource-item__desc">Best practices for community data governance in indigenous knowledge projects. Covers consent, ownership, and access.</p>
+        <div class="resource-item__tags">
+          <span class="tag">Governance</span>
+          <span class="tag">Ethics</span>
+        </div>
+      </div>
+
+      <div class="resource-item">
+        <span class="resource-item__link">&nearr;</span>
+        <div class="resource-item__top">
+          <span class="badge badge--type-guide">Guide</span>
+        </div>
+        <h3 class="resource-item__title">Edge Deployment Handbook</h3>
+        <p class="resource-item__desc">Step-by-step guide to deploying ML models on resource-constrained devices in low-connectivity areas.</p>
+        <div class="resource-item__tags">
+          <span class="tag">Deployment</span>
+          <span class="tag">Hardware</span>
+        </div>
+      </div>
+
+      <div class="resource-item">
+        <span class="resource-item__link">&nearr;</span>
+        <div class="resource-item__top">
+          <span class="badge badge--type-guide">Guide</span>
+        </div>
+        <h3 class="resource-item__title">Community Consent Protocols</h3>
+        <p class="resource-item__desc">Managing community-level consent for data collection. Covers collective decision-making and withdrawal rights.</p>
+        <div class="resource-item__tags">
+          <span class="tag">Ethics</span>
+          <span class="tag">Legal</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════ PAGE: COMMUNITY ═══════════════ -->
+<div class="page" id="page-community">
+
+  <div class="page-header">
+    <div class="page-header__row">
+      <div>
+        <h1>Community Hub</h1>
+        <p class="subtitle">Connect, collaborate, and grow together.</p>
+      </div>
+      <button class="btn-primary">+ New Discussion</button>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-item__number">1,234</div>
+      <div class="stat-item__label">Active Members</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__number">28</div>
+      <div class="stat-item__label">Open Positions</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__number">12</div>
+      <div class="stat-item__label">Events This Month</div>
+    </div>
+  </div>
+
+  <div class="community-tabs" style="max-width:860px;">
+    <span class="community-tab active" onclick="switchCommunityTab(this, 'tab-jobs')">Jobs &amp; Opportunities</span>
+    <span class="community-tab" onclick="switchCommunityTab(this, 'tab-events')">Events</span>
+    <span class="community-tab" onclick="switchCommunityTab(this, 'tab-discussions')">Discussions</span>
+  </div>
+
+  <!-- Tab: Jobs -->
+  <div class="community-tab-content active" id="tab-jobs">
+    <div class="community-layout">
+      <div class="community-main">
+
+        <div class="job-row">
+          <div class="job-row__top">
+            <span class="badge badge--fulltime">Full-Time</span>
+            <span class="job-row__title">ML Engineer &mdash; Cultural AI</span>
+          </div>
+          <p class="job-row__desc">Project Arise is looking for an ML engineer to work on multilingual NLP models. Experience with low-resource languages preferred. Remote-friendly, competitive salary.</p>
+          <div class="job-row__meta">
+            <span class="job-row__meta-item">&#9679; Project Arise</span>
+            <span class="job-row__meta-item">&#9679; Remote (Global)</span>
+            <span class="job-row__meta-item">&#9679; $80&ndash;120k</span>
+          </div>
+          <span class="job-row__action"><button class="btn-primary" style="font-size:12px; padding:6px 14px;">Apply</button></span>
+        </div>
+
+        <div class="job-row">
+          <div class="job-row__top">
+            <span class="badge badge--contract">Contract</span>
+            <span class="job-row__title">Data Governance Specialist</span>
+          </div>
+          <p class="job-row__desc">Help establish community data governance frameworks for indigenous knowledge projects. 6-month contract, experience with community consent protocols required.</p>
+          <div class="job-row__meta">
+            <span class="job-row__meta-item">&#9679; Current AI</span>
+            <span class="job-row__meta-item">&#9679; Remote</span>
+            <span class="job-row__meta-item">&#9679; $80&ndash;95/hr</span>
+          </div>
+          <span class="job-row__action"><button class="btn-outline" style="font-size:12px; padding:6px 14px;">View Details</button></span>
+        </div>
+
+        <div class="job-row">
+          <div class="job-row__top">
+            <span class="badge badge--volunteer">Volunteer</span>
+            <span class="job-row__title">Voice Data Collectors &mdash; Tigrinya</span>
+          </div>
+          <p class="job-row__desc">Join our community effort to build a Tigrinya voice dataset. Training provided, flexible hours. Great opportunity to contribute to language preservation.</p>
+          <div class="job-row__meta">
+            <span class="job-row__meta-item">&#9679; Community Led</span>
+            <span class="job-row__meta-item">&#9679; Ethiopia / Eritrea</span>
+            <span class="job-row__meta-item">&#9679; Flexible</span>
+          </div>
+          <span class="job-row__action"><button class="btn-outline" style="font-size:12px; padding:6px 14px;">Join</button></span>
+        </div>
+
+        <div class="job-row">
+          <div class="job-row__top">
+            <span class="badge badge--grant">Grant</span>
+            <span class="job-row__title">Research Fellowship &mdash; AI for Good</span>
+          </div>
+          <p class="job-row__desc">6-month fellowship to research public interest AI applications. $5k stipend + research budget. Open to researchers from Global South.</p>
+          <div class="job-row__meta">
+            <span class="job-row__meta-item">&#9679; MacArthur Foundation</span>
+            <span class="job-row__meta-item">&#9679; Any</span>
+            <span class="job-row__meta-item">&#9679; Deadline: May 15</span>
+          </div>
+          <span class="job-row__action"><button class="btn-outline" style="font-size:12px; padding:6px 14px;">Learn More</button></span>
+        </div>
+
+      </div>
+
+      <!-- Events sidebar -->
+      <div class="events-sidebar">
+        <div class="events-sidebar__title">Upcoming Events</div>
+
+        <div class="event-card">
+          <div class="event-card__date">Feb 20, 2026 &middot; 3&ndash;4 PM UTC</div>
+          <div class="event-card__title">Community Call: Cultural Preservation</div>
+          <div class="event-card__detail">Monthly sync for all contributors</div>
+          <div class="event-card__link">Add to Calendar &rarr;</div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-card__date">Mar 5&ndash;7, 2026 &middot; Virtual</div>
+          <div class="event-card__title">Workshop: Data Governance</div>
+          <div class="event-card__detail">3-day intensive training</div>
+          <div class="event-card__link">Register &rarr;</div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-card__date">Mar 15, 2026 &middot; In-Person</div>
+          <div class="event-card__title">AI Impact Summit India</div>
+          <div class="event-card__detail">Mumbai, India</div>
+          <div class="event-card__link">Get Tickets &rarr;</div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <span class="event-card__link" style="font-size:11px;">View All Events &rarr;</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Tab: Events (placeholder) -->
+  <div class="community-tab-content" id="tab-events">
+    <div style="max-width:860px; margin:0 auto; padding:40px; text-align:center;">
+      <p style="color:var(--ink-soft); font-family:'DM Mono', monospace; font-size:12px; letter-spacing:0.1em; text-transform:uppercase;">Events view coming soon</p>
+    </div>
+  </div>
+
+  <!-- Tab: Discussions (placeholder) -->
+  <div class="community-tab-content" id="tab-discussions">
+    <div style="max-width:860px; margin:0 auto; padding:40px; text-align:center;">
+      <p style="color:var(--ink-soft); font-family:'DM Mono', monospace; font-size:12px; letter-spacing:0.1em; text-transform:uppercase;">Discussions view coming soon</p>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="#" onclick="event.preventDefault(); openFeedbackList()">Feedback</a>
+    <a href="#">Terms</a>
+    <a href="#">Privacy</a>
+  </div>
+  <div class="footer-credit">Created by <a href="https://www.studiorodrigo.com" target="_blank" rel="noopener">Studio Rodrigo</a></div>
+</footer>
+
+<!-- ═══════════════ FEEDBACK WIDGET ═══════════════ -->
+<button class="feedback-fab" id="feedback-fab" onclick="toggleFeedback()">
+  <span class="feedback-fab__icon">&#9998;</span> Feedback
+</button>
+
+<div class="feedback-panel" id="feedback-panel">
+  <div class="feedback-panel__header">
+    <span class="feedback-panel__title">Feedback</span>
+    <button class="feedback-panel__close" onclick="closeFeedback()">&times;</button>
+  </div>
+  <div class="feedback-panel__tabs">
+    <button class="feedback-panel__tab active" onclick="switchFeedbackTab(this, 'fb-form')">Submit</button>
+    <button class="feedback-panel__tab" onclick="switchFeedbackTab(this, 'fb-list')">All Feedback <span id="feedback-count-badge"></span></button>
+  </div>
+  <div class="feedback-panel__body">
+
+    <!-- Submit form -->
+    <div id="fb-form">
+      <form class="feedback-panel__form" onsubmit="submitFeedback(event)">
+        <select class="feedback-panel__select" id="fb-type" required>
+          <option value="" disabled selected>Type of feedback&hellip;</option>
+          <option value="Bug">Bug</option>
+          <option value="Suggestion">Suggestion</option>
+          <option value="Question">Question</option>
+          <option value="General">General</option>
+        </select>
+        <textarea class="feedback-panel__textarea" id="fb-text" placeholder="Describe your feedback&hellip;" required></textarea>
+        <div class="feedback-panel__page-label">Page: <span id="fb-current-page">Home</span></div>
+        <button class="modal__submit" type="submit">Submit Feedback</button>
+      </form>
+    </div>
+
+    <!-- Feedback list -->
+    <div id="fb-list" style="display:none;">
+      <div class="feedback-list" id="feedback-list">
+        <div class="feedback-list__empty" id="feedback-empty">No feedback yet. Be the first!</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════ GET STARTED MODAL ═══════════════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal__close" onclick="closeModal()">&times;</button>
+    <h2 class="modal__title">Get started</h2>
+    <p class="modal__subtitle">Join the community building open source AI for the public good.</p>
+
+    <!-- OAuth buttons -->
+    <button class="auth-btn" onclick="alert('GitHub OAuth flow would start here')">
+      <span class="auth-btn__icon"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></span>
+      Continue with GitHub
+    </button>
+
+    <button class="auth-btn" onclick="alert('GitLab OAuth flow would start here')">
+      <span class="auth-btn__icon"><svg viewBox="0 0 24 24"><path d="M23.955 13.587l-1.342-4.135-2.664-8.189a.455.455 0 00-.867 0L16.418 9.45H7.582L4.918 1.263a.455.455 0 00-.867 0L1.387 9.452.045 13.587a.924.924 0 00.331 1.023L12 23.054l11.624-8.443a.92.92 0 00.331-1.024z"/></svg></span>
+      Continue with GitLab
+    </button>
+
+    <button class="auth-btn" onclick="alert('Google OAuth flow would start here')">
+      <span class="auth-btn__icon"><svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg></span>
+      Continue with Google
+    </button>
+
+    <div class="modal__divider"><span>or</span></div>
+
+    <!-- Email form -->
+    <form class="modal__email-form" onsubmit="event.preventDefault(); alert('Magic link sent to ' + this.querySelector('input').value)">
+      <input class="modal__input" type="email" placeholder="you@example.com" required>
+      <button class="modal__submit" type="submit">Send magic link</button>
+    </form>
+
+    <p class="modal__footer">
+      By continuing, you agree to CurrentAI's <a>Terms of Service</a> and <a>Privacy Policy</a>.
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════ JAVASCRIPT ═══════════════ -->
+<script>
+
+// ── PROJECT DATA ──
+const PROJECT_DATA = {
+  'swahili-voice': {
+    title: 'Swahili Voice Archive',
+    status: 'Active',
+    statusClass: 'badge--active',
+    description: `<p>The Swahili Voice Archive is an open-source project dedicated to recording and preserving oral traditions across Tanzania. The project gathers high-quality voice recordings from native speakers, elders, and community storytellers to build a comprehensive Swahili language dataset.</p>
+<p>Most of the world's ancestral and community knowledge exists in non-digitized forms — oral traditions, manuscripts, local media — and is excluded from AI training. This project ensures Swahili cultural heritage is preserved digitally and made available for language technology development.</p>
+<p>The archive currently contains over 2,000 hours of validated recordings across 15 Swahili dialects, contributed by communities across coastal and inland Tanzania. All recordings include community-approved metadata and consent documentation.</p>`,
+    features: [
+      'High-quality voice recording with offline-capable mobile app',
+      'Community-driven validation and quality assurance pipeline',
+      'Multi-dialect support covering 15 Swahili regional variants',
+      'FHIR-compliant metadata with cultural context fields',
+      'Built-in community consent management and withdrawal tracking'
+    ],
+    techStack: ['Python', 'PyTorch', 'React Native', 'FastAPI', 'PostgreSQL', 'Docker'],
+    license: 'Apache 2.0',
+    category: 'Cultural Preservation',
+    stage: 'Data Collection',
+    updated: 'Feb 2026',
+    contributors: 12,
+    initials: ['AK', 'JM', 'SN', 'RW', 'DL']
+  },
+  'quechua-docs': {
+    title: 'Quechua Documentation',
+    status: 'Active',
+    statusClass: 'badge--active',
+    description: `<p>The Quechua Documentation project uses AI-assisted language documentation to preserve indigenous knowledge in Peru. Working directly with Quechua-speaking communities, the project creates transcribed, annotated, and searchable archives of traditional knowledge.</p>
+<p>Quechua is spoken by approximately 8 million people across South America, yet remains critically underrepresented in digital language resources. This project bridges that gap by building tools and datasets specifically designed for Quechua and related Andean languages.</p>
+<p>The project has partnered with 12 communities across the Cusco and Puno regions, documenting agricultural knowledge, medicinal plant traditions, and ceremonial practices with full community consent and co-ownership.</p>`,
+    features: [
+      'AI-assisted transcription for Quechua speech variants',
+      'Community co-ownership model for all collected data',
+      'Bilingual search interface (Quechua-Spanish)',
+      'Integration with existing linguistic databases',
+      'Mobile-first data collection tools for fieldwork'
+    ],
+    techStack: ['Python', 'Whisper', 'React', 'MongoDB', 'Flutter'],
+    license: 'CC-BY-NC 4.0',
+    category: 'Cultural Preservation',
+    stage: 'Data Collection',
+    updated: 'Jan 2026',
+    contributors: 8,
+    initials: ['MV', 'CR', 'LP', 'AT']
+  },
+  'celtic-manuscript': {
+    title: 'Celtic Manuscript Digital',
+    status: 'Active',
+    statusClass: 'badge--active',
+    description: `<p>Celtic Manuscript Digital is digitizing ancient texts in Ireland using advanced OCR and NLP techniques. The project focuses on medieval Irish manuscripts held in libraries and private collections across Ireland and the UK.</p>
+<p>Many of these manuscripts are fragile and deteriorating, making digitization urgent. The project applies custom-trained handwriting recognition models capable of reading historical Irish script (Gaelic type and Insular script).</p>
+<p>Working with the National Library of Ireland and Trinity College Dublin, the project has digitized over 400 manuscript pages with full text extraction, translation assistance, and scholarly annotation support.</p>`,
+    features: [
+      'Custom OCR models trained on historical Irish scripts',
+      'Automated text extraction with confidence scoring',
+      'Scholarly annotation and collaborative editing tools',
+      'Multi-language translation assistance (Old Irish to Modern Irish/English)',
+      'High-resolution image archiving with IIIF compliance'
+    ],
+    techStack: ['Python', 'Tesseract', 'TensorFlow', 'Django', 'IIIF', 'ElasticSearch'],
+    license: 'MIT',
+    category: 'Cultural Preservation',
+    stage: 'Digitization',
+    updated: 'Dec 2025',
+    contributors: 6,
+    initials: ['OB', 'MC', 'SF']
+  },
+  'recording-app': {
+    title: 'Low-bandwidth Recording App (#I27)',
+    status: 'Help Wanted',
+    statusClass: 'badge--help-wanted',
+    description: `<p>This open issue (#I27) calls for a mobile recording app that works in areas with limited internet connectivity. Most existing recording apps assume fast internet — this needs to work fully offline with smart sync when connectivity is available.</p>
+<p>The app must support offline recording, auto-sync when online, compress audio efficiently using OPUS codec, and work reliably on low-end Android devices (Android 8+, 2GB RAM). It should include a simple, accessible interface suitable for non-technical community field workers.</p>
+<p>This is a critical gap in the Cultural Preservation pipeline. Multiple active projects (Swahili Voice Archive, Quechua Documentation) need this tool and would adopt it immediately.</p>`,
+    features: [
+      'Fully offline recording with local storage management',
+      'Smart background sync when connectivity is detected',
+      'OPUS audio compression for efficient storage and transfer',
+      'Low-end Android device support (Android 8+, 2GB RAM)',
+      'Simple, accessible UI for non-technical field workers'
+    ],
+    techStack: ['Kotlin', 'Android', 'OPUS', 'Room DB', 'WorkManager'],
+    license: 'Apache 2.0',
+    category: 'Data Collection',
+    stage: 'Data Collection',
+    updated: 'Feb 2026',
+    contributors: 0,
+    initials: []
+  },
+  'consent-platform': {
+    title: 'Community Consent Platform (#I56)',
+    status: 'Help Wanted',
+    statusClass: 'badge--help-wanted',
+    description: `<p>This critical open issue (#I56) addresses the need for tools that manage community-level consent — not just individual consent. Current consent tools are designed for individual opt-in/opt-out but fail to capture the collective decision-making processes of indigenous and traditional communities.</p>
+<p>The platform should support collective decision-making workflows, withdrawal rights (both individual and community-level), and transparent data usage tracking that communities can audit independently.</p>
+<p>This is marked as Priority: Critical because it blocks ethical data collection across multiple Cultural Preservation projects.</p>`,
+    features: [
+      'Community-level collective consent workflows',
+      'Individual and group withdrawal rights management',
+      'Transparent data usage tracking and audit logs',
+      'Multi-language interface for diverse communities',
+      'Offline-capable consent capture for fieldwork'
+    ],
+    techStack: ['Node.js', 'React', 'PostgreSQL', 'GraphQL'],
+    license: 'GPL 3.0',
+    category: 'Governance',
+    stage: 'Planning',
+    updated: 'Feb 2026',
+    contributors: 0,
+    initials: []
+  },
+  'metadata-standard': {
+    title: 'Oral History Metadata Standard (#I34)',
+    status: 'RFC',
+    statusClass: 'badge--rfc',
+    description: `<p>This RFC (#I34) proposes a community-agreed standard for capturing metadata associated with oral history recordings. The current lack of a shared standard means each project invents its own schema, making cross-project data sharing and discovery nearly impossible.</p>
+<p>The proposed standard should cover speaker demographics (captured respectfully), cultural context, recording conditions, consent status, usage rights, and dialect/variant information.</p>
+<p>This is an open Request for Comments with 3 active contributors and 12 comments from the community. Input is welcome from linguists, data scientists, ethicists, and community representatives.</p>`,
+    features: [
+      'Standardized fields for speaker demographics (privacy-respecting)',
+      'Cultural context and provenance documentation',
+      'Recording condition metadata (device, environment, quality)',
+      'Consent status tracking with machine-readable rights',
+      'Dialect and variant classification taxonomy'
+    ],
+    techStack: ['JSON-LD', 'Schema.org', 'Dublin Core', 'W3C Standards'],
+    license: 'CC-BY 4.0',
+    category: 'Standards',
+    stage: 'RFC',
+    updated: 'Jan 2026',
+    contributors: 3,
+    initials: ['KP', 'RG', 'JL']
+  },
+  'project-arise': {
+    title: 'Project Arise — Cultural AI',
+    status: 'Active',
+    statusClass: 'badge--active',
+    description: `<p>Project Arise develops multilingual NLP models specifically designed for low-resource languages. The project focuses on languages with fewer than 1 million digital text resources, building foundational models that can be fine-tuned by local communities.</p>
+<p>The team is currently training models for 15 African and Southeast Asian languages, using a combination of transfer learning from higher-resource languages and community-contributed training data.</p>
+<p>Project Arise is actively hiring ML engineers and seeking volunteer language experts to validate model outputs. The project is remote-friendly and offers competitive compensation.</p>`,
+    features: [
+      'Multilingual NLP models for 15+ low-resource languages',
+      'Transfer learning pipeline from high-resource to low-resource languages',
+      'Community validation framework for model outputs',
+      'Lightweight model variants for edge deployment',
+      'Open model weights and training recipes'
+    ],
+    techStack: ['Python', 'PyTorch', 'Hugging Face', 'CUDA', 'Weights & Biases'],
+    license: 'Apache 2.0',
+    category: 'Cultural AI',
+    stage: 'Training',
+    updated: 'Feb 2026',
+    contributors: 15,
+    initials: ['SC', 'MR', 'AP', 'TW', 'KN']
+  },
+  'waterguard': {
+    title: 'WaterGuard AI',
+    status: 'Beta',
+    statusClass: 'badge--beta',
+    description: `<p>WaterGuard AI provides sensor data analysis and prediction models for water quality monitoring in rural communities. The system combines IoT sensor networks with machine learning to detect contamination events and predict water quality trends.</p>
+<p>The project is currently deployed in beta across 3 regions in Sub-Saharan Africa, monitoring water sources for 12 rural communities. Early results show the system can detect contamination events 48 hours earlier than traditional testing methods.</p>
+<p>WaterGuard is built to operate on minimal infrastructure — solar-powered sensors, LoRaWAN connectivity, and edge inference on Raspberry Pi devices.</p>`,
+    features: [
+      'Real-time water quality monitoring via IoT sensors',
+      'Contamination event detection and early warning system',
+      'Predictive models for water quality trends',
+      'Solar-powered, low-bandwidth sensor network',
+      'Community dashboard for transparent monitoring'
+    ],
+    techStack: ['Python', 'TensorFlow Lite', 'Raspberry Pi', 'LoRaWAN', 'InfluxDB', 'Grafana'],
+    license: 'MIT',
+    category: 'Climate',
+    stage: 'Deployment',
+    updated: 'Jan 2026',
+    contributors: 22,
+    initials: ['DK', 'AM', 'SW', 'OT', 'BN']
+  }
+};
+
+
+// ── PAGE NAVIGATION ──
+function showPage(pageId) {
+  // Remove active from all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+  // Activate target page
+  const target = document.getElementById('page-' + pageId);
+  if (target) target.classList.add('active');
+
+  // Toggle subnav
+  const subnav = document.getElementById('subnav');
+  if (pageId === 'home') {
+    subnav.classList.remove('visible');
+  } else {
+    subnav.classList.add('visible');
+  }
+
+  // Update subnav active state
+  document.querySelectorAll('.subnav-link').forEach(link => {
+    link.classList.toggle('active', link.dataset.page === pageId);
+  });
+
+  // Scroll to top
+  window.scrollTo(0, 0);
+}
+
+
+// ── SEARCH ──
+function handleSearch(event) {
+  event.preventDefault();
+  const input = document.getElementById('home-search-input');
+  const query = input.value.trim() || 'cultural preservation';
+  document.getElementById('search-query-display').textContent = query;
+  showPage('search');
+}
+
+
+// ── PROJECT DETAIL ──
+function showProjectDetail(projectId) {
+  const project = PROJECT_DATA[projectId];
+  if (!project) return;
+
+  // Populate detail page
+  document.getElementById('detail-breadcrumb').textContent = project.title;
+  document.getElementById('detail-title').textContent = project.title;
+
+  const statusEl = document.getElementById('detail-status');
+  statusEl.textContent = project.status;
+  statusEl.className = 'badge ' + project.statusClass;
+
+  document.getElementById('detail-description').innerHTML = project.description;
+
+  // Features
+  const featuresEl = document.getElementById('detail-features');
+  featuresEl.innerHTML = project.features.map(f => '<li>' + f + '</li>').join('');
+
+  // Tech stack
+  const stackEl = document.getElementById('detail-tech-stack');
+  stackEl.innerHTML = project.techStack.map(t => '<span class="tag">' + t + '</span>').join('');
+
+  // Sidebar
+  document.getElementById('detail-license').textContent = project.license;
+  document.getElementById('detail-category').textContent = project.category;
+  document.getElementById('detail-stage').textContent = project.stage;
+  document.getElementById('detail-updated').textContent = project.updated;
+
+  // Contributors
+  const contDisplay = document.getElementById('detail-contributors-display');
+  if (project.contributors > 0) {
+    let html = project.initials.map(i => '<div class="avatar-circle">' + i + '</div>').join('');
+    const remaining = project.contributors - project.initials.length;
+    if (remaining > 0) {
+      html += '<span class="avatar-more">+' + remaining + ' more</span>';
+    }
+    contDisplay.innerHTML = html;
+  } else {
+    contDisplay.innerHTML = '<span class="avatar-more">Looking for contributors</span>';
+  }
+  document.getElementById('detail-contributor-count');
+
+  showPage('project-detail');
+}
+
+
+// ── FILTER TOGGLE ──
+function toggleFilter(headerEl) {
+  const section = headerEl.parentElement;
+  const body = section.querySelector('.filter-sidebar__body');
+  const arrow = section.querySelector('.filter-sidebar__arrow');
+  body.classList.toggle('collapsed');
+  arrow.classList.toggle('collapsed');
+}
+
+
+// ── SORT FILTER (mutually exclusive) ──
+function toggleSortFilter(el) {
+  // Find siblings in same group (before the separator)
+  const parent = el.parentElement;
+  const sep = parent.querySelector('.filter-bar__sep');
+  let sibling = parent.firstElementChild;
+  while (sibling && sibling !== sep) {
+    if (sibling.classList.contains('filter-bar__option')) {
+      sibling.classList.remove('active');
+    }
+    sibling = sibling.nextElementSibling;
+  }
+  el.classList.add('active');
+}
+
+
+// ── DETAIL TABS ──
+function switchDetailTab(tabEl) {
+  document.querySelectorAll('.detail-tab').forEach(t => t.classList.remove('active'));
+  tabEl.classList.add('active');
+}
+
+
+// ── COMMUNITY TABS ──
+function switchCommunityTab(tabEl, contentId) {
+  document.querySelectorAll('.community-tab').forEach(t => t.classList.remove('active'));
+  tabEl.classList.add('active');
+
+  document.querySelectorAll('.community-tab-content').forEach(c => c.classList.remove('active'));
+  const content = document.getElementById(contentId);
+  if (content) content.classList.add('active');
+}
+
+
+// ── MODAL ──
+function openModal() {
+  document.getElementById('modal-overlay').classList.add('visible');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('visible');
+  document.body.style.overflow = '';
+}
+
+// Close on Escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeModal();
+    closeFeedback();
+  }
+});
+
+
+// ── FEEDBACK WIDGET ──
+let feedbackItems = [];
+let currentPageName = 'Home';
+
+// Track current page name for feedback context
+const originalShowPage = showPage;
+showPage = function(pageId) {
+  originalShowPage(pageId);
+  const names = { home: 'Home', search: 'Search Results', projects: 'All Projects', 'project-detail': 'Project Detail', resources: 'Resources', community: 'Community' };
+  currentPageName = names[pageId] || pageId;
+  const pageLabel = document.getElementById('fb-current-page');
+  if (pageLabel) pageLabel.textContent = currentPageName;
+};
+
+function toggleFeedback() {
+  const panel = document.getElementById('feedback-panel');
+  const fab = document.getElementById('feedback-fab');
+  if (panel.classList.contains('visible')) {
+    closeFeedback();
+  } else {
+    panel.classList.add('visible');
+    fab.style.display = 'none';
+    // Update page label
+    document.getElementById('fb-current-page').textContent = currentPageName;
+  }
+}
+
+function closeFeedback() {
+  document.getElementById('feedback-panel').classList.remove('visible');
+  document.getElementById('feedback-fab').style.display = 'flex';
+}
+
+function switchFeedbackTab(tabEl, contentId) {
+  document.querySelectorAll('.feedback-panel__tab').forEach(t => t.classList.remove('active'));
+  tabEl.classList.add('active');
+  document.getElementById('fb-form').style.display = contentId === 'fb-form' ? 'block' : 'none';
+  document.getElementById('fb-list').style.display = contentId === 'fb-list' ? 'block' : 'none';
+  if (contentId === 'fb-list') renderFeedbackList();
+}
+
+function submitFeedback(event) {
+  event.preventDefault();
+  const type = document.getElementById('fb-type').value;
+  const text = document.getElementById('fb-text').value.trim();
+  if (!type || !text) return;
+
+  feedbackItems.unshift({
+    type: type,
+    text: text,
+    page: currentPageName,
+    time: new Date()
+  });
+
+  // Reset form
+  document.getElementById('fb-type').selectedIndex = 0;
+  document.getElementById('fb-text').value = '';
+
+  // Update count badge
+  document.getElementById('feedback-count-badge').textContent = '(' + feedbackItems.length + ')';
+
+  // Show confirmation then switch to list
+  const btn = event.target.querySelector('button[type="submit"]');
+  const origText = btn.textContent;
+  btn.textContent = 'Submitted!';
+  btn.style.background = 'var(--accent)';
+  setTimeout(() => {
+    btn.textContent = origText;
+    btn.style.background = '';
+  }, 1200);
+}
+
+function renderFeedbackList() {
+  const list = document.getElementById('feedback-list');
+  const empty = document.getElementById('feedback-empty');
+
+  if (feedbackItems.length === 0) {
+    empty.style.display = 'block';
+    // Remove all items except empty message
+    list.querySelectorAll('.feedback-list__item').forEach(el => el.remove());
+    return;
+  }
+
+  empty.style.display = 'none';
+  // Clear and rebuild
+  list.querySelectorAll('.feedback-list__item').forEach(el => el.remove());
+
+  feedbackItems.forEach(item => {
+    const ago = getTimeAgo(item.time);
+    const el = document.createElement('div');
+    el.className = 'feedback-list__item';
+    el.innerHTML =
+      '<div class="feedback-list__item-top">' +
+        '<span class="feedback-list__item-type">' + item.type + '</span>' +
+        '<span class="feedback-list__item-page">' + item.page + '</span>' +
+      '</div>' +
+      '<div class="feedback-list__item-text">' + escapeHtml(item.text) + '</div>' +
+      '<div class="feedback-list__item-time">' + ago + '</div>';
+    list.appendChild(el);
+  });
+}
+
+function openFeedbackList() {
+  const panel = document.getElementById('feedback-panel');
+  panel.classList.add('visible');
+  document.getElementById('feedback-fab').style.display = 'none';
+  // Switch to list tab
+  const tabs = document.querySelectorAll('.feedback-panel__tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  tabs[1].classList.add('active');
+  document.getElementById('fb-form').style.display = 'none';
+  document.getElementById('fb-list').style.display = 'block';
+  renderFeedbackList();
+}
+
+function getTimeAgo(date) {
+  const seconds = Math.floor((new Date() - date) / 1000);
+  if (seconds < 60) return 'just now';
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return minutes + 'm ago';
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return hours + 'h ago';
+  return Math.floor(hours / 24) + 'd ago';
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+</script>
+
+</body>
+</html>
